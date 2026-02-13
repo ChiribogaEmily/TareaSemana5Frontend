@@ -1,0 +1,50 @@
+<div class="cantantes-container">
+  <header class="header">
+    <h1 class="title">Cantantes</h1>
+    <button class="btn-add" routerLink="/cantantes/nuevo">+ Agregar cantante</button>
+
+  </header>
+
+  <div *ngIf="loading()" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando cantantes...</p>
+  </div>
+
+  <div *ngIf="!loading() && cantantes().length > 0" class="grid">
+    <div *ngFor="let cantante of cantantes()" class="card">
+      <div class="card-header">
+        <div class="icon-music">🎵</div>
+        <button class="btn-delete" (click)="deleteCantante(cantante.id)">×</button>
+      </div>
+      
+      <div class="card-body">
+        <h2 class="cantante-nombre">{{ cantante.nombre }}</h2>
+        
+        <div class="info-row">
+          <span class="label">Género</span>
+          <span class="value">{{ cantante.genero }}</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="label">Nacionalidad</span>
+          <span class="value">{{ cantante.nacionalidad }}</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="label">Edad</span>
+          <span class="value">{{ cantante.edad }} años</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn-edit" [routerLink]="['/cantantes/editar', cantante.id]">Editar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading() && cantantes().length === 0" class="empty-state">
+    <div class="empty-icon">🎤</div>
+    <p>No hay cantantes registrados</p>
+    <button class="btn-add" routerLink="/cantantes/nuevo">Agregar el primero</button>
+  </div>
+</div>

@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --purple-deep: #1a0b2e;
+  --purple-primary: #5b21b6;
+  --purple-bright: #a855f7;
+  --purple-light: #e9d5ff;
+  --purple-glow: #c084fc;
+  --accent-pink: #ec4899;
+  --text-white: #faf5ff;
+  --text-gray: #d8b4fe;
+  --shadow-purple: rgba(139, 92, 246, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, var(--purple-deep) 0%, #2d1b4e 100%);
+  min-height: 100vh;
+  color: var(--text-white);
+}

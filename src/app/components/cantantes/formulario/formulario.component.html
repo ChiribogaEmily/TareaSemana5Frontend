@@ -1,0 +1,97 @@
+<div class="form-container">
+  <div class="form-card">
+    <div class="form-header">
+      <button class="btn-back" (click)="cancel()">← Volver</button>
+      <h1 class="form-title">
+        {{ isEditMode() ? 'Editar Cantante' : 'Nuevo Cantante' }}
+      </h1>
+      <div class="title-icon">🎤</div>
+    </div>
+
+    <div *ngIf="loading()" class="loading">
+      <div class="spinner"></div>
+      <p>{{ isEditMode() ? 'Cargando datos...' : 'Guardando...' }}</p>
+    </div>
+
+    <form *ngIf="!loading()" (ngSubmit)="onSubmit()" class="form">
+      <div *ngIf="errorMessage()" class="error-banner">
+        <span class="error-icon">⚠️</span>
+        <span>{{ errorMessage() }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="nombre">Nombre Artístico</label>
+        <input
+          type="text"
+          id="nombre"
+          [value]="cantante().nombre"
+          (input)="updateField('nombre', $any($event.target).value)"
+          placeholder="Ej: Shakira"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="genero">Género Musical</label>
+          <select
+            id="genero"
+            [value]="cantante().genero"
+            (change)="updateField('genero', $any($event.target).value)"
+            required
+          >
+            <option value="">Selecciona...</option>
+            <option value="Pop">Pop</option>
+            <option value="Rock">Rock</option>
+            <option value="Reggaeton">Reggaeton</option>
+            <option value="Bachata">Bachata</option>
+            <option value="Salsa">Salsa</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Clásica">Clásica</option>
+            <option value="Hip Hop">Hip Hop</option>
+            <option value="R&B">R&B</option>
+            <option value="Electrónica">Electrónica</option>
+            <option value="Country">Country</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edad">Edad</label>
+          <input
+            type="number"
+            id="edad"
+            [value]="cantante().edad"
+            (input)="updateField('edad', +$any($event.target).value)"
+            min="1"
+            max="120"
+            placeholder="25"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="nacionalidad">Nacionalidad</label>
+        <input
+          type="text"
+          id="nacionalidad"
+          [value]="cantante().nacionalidad"
+          (input)="updateField('nacionalidad', $any($event.target).value)"
+          placeholder="Ej: Colombiana"
+          required
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancel()">
+          Cancelar
+        </button>
+        <button type="submit" class="btn-submit">
+          <span class="btn-icon">{{ isEditMode() ? '✓' : '+' }}</span>
+          {{ isEditMode() ? 'Actualizar' : 'Crear Cantante' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
